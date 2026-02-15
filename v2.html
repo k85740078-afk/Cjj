@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainbow Pro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, 
+        red, orange, yellow, green, cyan, blue, violet);
+    background-size: 400% 400%;
+    animation: bgMove 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ===== Page ===== */
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.5s ease;
+}
+
+/* ===== Home ===== */
+.home button{
+    padding:20px 60px;
+    font-size:22px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    background: linear-gradient(90deg,
+        red, orange, yellow, green, cyan, blue, violet);
+    background-size:300% 300%;
+    animation: rainbowBtn 3s linear infinite;
+    box-shadow:0 0 25px rgba(255,255,255,0.8);
+    transition:0.3s;
+}
+
+.home button:active{
+    transform:scale(0.95);
+}
+
+@keyframes rainbowBtn{
+    0%{background-position:0%;}
+    100%{background-position:300%;}
+}
+
+/* ===== Dashboard ===== */
+.dashboard{
+    transform:translateX(100%);
+    backdrop-filter:blur(25px);
+    background:rgba(0,0,0,0.5);
+    flex-direction:column;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.1);
+    box-shadow:0 0 40px rgba(255,255,255,0.4);
+    color:white;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+/* ===== Switch ===== */
+.switch{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:25px 0;
+}
+
+.toggle{
+    width:70px;
+    height:35px;
+    border-radius:50px;
+    background:#444;
+    position:relative;
+    cursor:pointer;
+    transition:0.4s ease;
+}
+
+.toggle::before{
+    content:"";
+    position:absolute;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:white;
+    top:3.5px;
+    left:4px;
+    transition:0.4s ease;
+}
+
+/* Active state */
+.toggle.active{
+    background: linear-gradient(90deg,
+        red, orange, yellow, green, cyan, blue, violet);
+    background-size:300% 300%;
+    animation: rainbowBtn 3s linear infinite;
+    box-shadow:0 0 20px white;
+}
+
+.toggle.active::before{
+    transform:translateX(35px);
+}
+
+/* Back */
+.back{
+    margin-top:30px;
+    text-align:center;
+}
+
+.back button{
+    padding:10px 25px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page home" id="home">
+    <button onclick="openDashboard()">🌈 VÀO RAINBOW PRO 🌈</button>
+</div>
+
+<div class="page dashboard" id="dashboard">
+    <div class="container">
+        <h2>✨ Rainbow Control ✨</h2>
+
+        <div class="switch">
+            <span>Chức năng 1</span>
+            <div class="toggle" onclick="toggleSwitch(this)"></div>
+        </div>
+
+        <div class="switch">
+            <span>Chức năng 2</span>
+            <div class="toggle" onclick="toggleSwitch(this)"></div>
+        </div>
+
+        <div class="switch">
+            <span>Chức năng 3</span>
+            <div class="toggle" onclick="toggleSwitch(this)"></div>
+        </div>
+
+        <div class="back">
+            <button onclick="goBack()">⬅ Quay lại</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openDashboard(){
+    document.getElementById("dashboard").style.transform = "translateX(0)";
+}
+
+function goBack(){
+    document.getElementById("dashboard").style.transform = "translateX(100%)";
+}
+
+function toggleSwitch(el){
+    el.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
